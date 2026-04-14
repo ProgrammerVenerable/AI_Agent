@@ -30,7 +30,7 @@ def main():
         return
 
     if response.usage_metadata is None:
-        raise RuntimeError("failed API request, please try again")
+        raise RuntimeError("failed API request")
     prompt_tokens = response.usage_metadata.prompt_token_count
     response_tokens = response.usage_metadata.candidates_token_count
 
