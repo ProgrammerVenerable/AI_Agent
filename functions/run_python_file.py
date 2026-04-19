@@ -1,5 +1,6 @@
 import os
 import subprocess
+from google.genai import types
 
 def run_python_file(working_directory, file_path, args=None):
     working_dir_abs = os.path.abspath(working_directory)
@@ -47,3 +48,24 @@ def run_python_file(working_directory, file_path, args=None):
         return "Error: Process timed out after 30 seconds"
     except Exception as e:
         return f"Error: executing python file: {e}"
+    
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Runs a pyhton file specified by the required file path, relative to the working directory, with any additional arguments(which are None by default and are provided as a list)",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File path of the python file to be run, relative to the working directory"
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(type=types.Type.STRING),
+                description="Additional argumaents that may be passed, in the form of a list of strings"
+            )
+        },
+        required=["file_path"]
+    ),
+)
